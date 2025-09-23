@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
           todoService.todos.isEmpty
               ? Center(
                   child: const Text(
-                    'No todos',
+                    'No Tasks',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 )

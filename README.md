@@ -91,16 +91,18 @@ dependencies:
 
 <table>
 <tr>
-<td><img src="screenshots/main_screen.png" width="200" alt="Main Screen"/></td>
-<td><img src="screenshots/add_task.png" width="200" alt="Add Task"/></td>
-<td><img src="screenshots/delete_dialog.png" width="200" alt="Delete Dialog"/></td>
-<td><img src="screenshots/undo_snackbar.png" width="200" alt="Undo SnackBar"/></td>
+<td><img src="screenshots/main-screen.png" width="200" alt="Main Screen"/></td>
+<td><img src="screenshots/add-task.png" width="200" alt="Add Task"/></td>
+<td><img src="screenshots/delete-confirmation.png" width="200" alt="Delete Dialog"/></td>
+<td><img src="screenshots/undo-feature.png" width="200" alt="Undo SnackBar"/></td>
+<td><img src="screenshots/no-tasks.png" width="200" alt="No Tasks"/></td>
 </tr>
 <tr>
 <td align="center">Main Screen</td>
 <td align="center">Add Task</td>
 <td align="center">Delete Confirmation</td>
 <td align="center">Undo Feature</td>
+<td align="center">No Tasks</td>
 </tr>
 </table>
 

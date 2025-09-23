@@ -40,9 +40,9 @@ class _TodoListWidgetState extends State<TodoListWidget> {
               return await showDialog<bool>(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('Delete todo'),
+                  title: const Text('Delete task'),
                   content: const Text(
-                    'Are you sure you want to delete this todo?',
+                    'Are you sure you want to delete this task?',
                   ),
                   actions: [
                     TextButton(

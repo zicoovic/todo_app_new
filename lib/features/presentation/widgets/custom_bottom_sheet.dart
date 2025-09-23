@@ -35,11 +35,11 @@ Future<dynamic> customBottom(BuildContext context, TodoService todoService) {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Add your Todo!'),
+                const Text('Add your Task!'),
                 const SizedBox(height: 20),
                 CustomFormField(
                   hintText: 'Title',
-                  labelText: 'Enter Your Title',
+                  labelText: 'Enter the task title',
                   controller: titleController,
                 ),
                 const SizedBox(height: 10),
@@ -84,7 +84,7 @@ Future<dynamic> customBottom(BuildContext context, TodoService todoService) {
                       }
                     }
                   },
-                  child: const Text('Add'),
+                  child: const Text('Add Task'),
                 ),
               ],
             ),
