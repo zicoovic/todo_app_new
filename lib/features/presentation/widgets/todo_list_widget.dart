@@ -9,7 +9,7 @@ class TodoListWidget extends StatefulWidget {
   });
 
   final TodoService todoService;
-  final VoidCallback onUpdate; // عشان نحديث الـ parent
+  final VoidCallback onUpdate;
 
   @override
   State<TodoListWidget> createState() => _TodoListWidgetState();
@@ -19,25 +19,21 @@ class _TodoListWidgetState extends State<TodoListWidget> {
   @override
   Widget build(BuildContext context) {
     return ReorderableListView.builder(
-      // 👈 غير من ListView لـ ReorderableListView
       itemCount: widget.todoService.todos.length,
       onReorder: (oldIndex, newIndex) {
-        // 👈 function تغيير الترتيب
         setState(() {
           if (newIndex > oldIndex) {
             newIndex -= 1;
           }
           final item = widget.todoService.todos.removeAt(oldIndex);
           widget.todoService.todos.insert(newIndex, item);
-          widget.todoService.saveTodos(); // احفظ الترتيب الجديد
+          widget.todoService.saveTodos();
         });
-        widget.onUpdate(); // حديث الـ parent
+        widget.onUpdate();
       },
       itemBuilder: (_, index) {
         return Padding(
-          key: Key(
-            '${widget.todoService.todos[index].title}_$index',
-          ), // 👈 مهم للـ key
+          key: Key('${widget.todoService.todos[index].title}_$index'),
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Dismissible(
             confirmDismiss: (_) async {
@@ -56,8 +52,25 @@ class _TodoListWidgetState extends State<TodoListWidget> {
                     TextButton(
                       child: const Text('Delete'),
                       onPressed: () {
+                        String todoTitle =
+                            widget.todoService.todos[index].title;
                         widget.todoService.deleteTodo(index);
                         Navigator.pop(context, true);
+                        widget.onUpdate();
+                        setState(() {});
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('"$todoTitle" has been deleted.'),
+                            action: SnackBarAction(
+                              label: 'Undo',
+                              onPressed: () async {
+                                await widget.todoService.undoDelete();
+                                widget.onUpdate();
+                              },
+                            ),
+                            duration: const Duration(seconds: 4),
+                          ),
+                        );
                       },
                     ),
                   ],
@@ -109,7 +122,7 @@ class _TodoListWidgetState extends State<TodoListWidget> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.drag_handle), // 👈 أيقونة السحب
+                      const Icon(Icons.drag_handle),
                     ],
                   ),
                 ],

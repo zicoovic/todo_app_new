@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class TodoService {
   List<Todo> todos = <Todo>[];
+  Todo? lastDeletedTodo;
+  int? lastDeletedTodoIndex;
 
   Future<void> addTodo(Todo newTodo) async {
     todos.add(newTodo);
@@ -25,6 +27,7 @@ class TodoService {
   Future<void> loadTodos() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     List<String>? savedTodos = prefs.getStringList('my_todos');
+    bool isFirstRun = savedTodos == null || savedTodos.isEmpty;
 
     if (savedTodos != null) {
       todos = [];
@@ -39,11 +42,38 @@ class TodoService {
           ),
         );
       }
+    } else if (isFirstRun) {
+      todos = [
+        Todo(
+          title: 'Buy milk',
+          description: 'Go to the store and buy milk',
+          priority: Priority.urgent,
+        ),
+        Todo(
+          title: 'Buy eggs',
+          description: 'Go to the store and buy eggs',
+          priority: Priority.urgent,
+        ),
+      ];
+
+      await saveTodos();
+      await prefs.setBool('isFirstRun', false);
     }
   }
 
   Future<void> deleteTodo(int index) async {
+    lastDeletedTodo = todos[index];
+    lastDeletedTodoIndex = index;
     todos.removeAt(index);
     await saveTodos();
+  }
+
+  Future<void> undoDelete() async {
+    if (lastDeletedTodo != null && lastDeletedTodoIndex != null) {
+      todos.insert(lastDeletedTodoIndex!, lastDeletedTodo!);
+      await saveTodos();
+      lastDeletedTodo = null;
+      lastDeletedTodoIndex = null;
+    }
   }
 }
