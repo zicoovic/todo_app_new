@@ -16,6 +16,7 @@ class TodoListWidget extends StatefulWidget {
 }
 
 class _TodoListWidgetState extends State<TodoListWidget> {
+  TextDecoration textDecoration = TextDecoration.none;
   @override
   Widget build(BuildContext context) {
     return ReorderableListView.builder(
@@ -101,11 +102,28 @@ class _TodoListWidgetState extends State<TodoListWidget> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        widget.todoService.todos[index].title,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      Row(
+                        children: [
+                          const Icon(Icons.drag_handle),
+                          const SizedBox(width: 8),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.todoService.todos[index].title,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  decoration: textDecoration,
+                                ),
+                              ),
+                              Text(
+                                widget.todoService.todos[index].description,
+                                style: TextStyle(decoration: textDecoration),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                      Text(widget.todoService.todos[index].description),
                     ],
                   ),
                   Row(
@@ -122,7 +140,20 @@ class _TodoListWidgetState extends State<TodoListWidget> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.drag_handle),
+                      Checkbox(
+                        value: widget.todoService.todos[index].isDone,
+                        onChanged: (value) {
+                          widget.todoService.todos[index].isDone =
+                              !widget.todoService.todos[index].isDone;
+                          widget.todoService.saveTodos();
+                          textDecoration =
+                              widget.todoService.todos[index].isDone
+                              ? TextDecoration.lineThrough
+                              : TextDecoration.none;
+                          setState(() {});
+                          widget.onUpdate();
+                        },
+                      ),
                     ],
                   ),
                 ],

@@ -13,13 +13,16 @@ enum Priority {
 }
 
 class Todo {
-  const Todo({
+  Todo({
     required this.title,
     required this.description,
     required this.priority,
+    this.isDone = false,
   });
 
   final String title;
   final String description;
   final Priority priority;
+
+  bool isDone;
 }
